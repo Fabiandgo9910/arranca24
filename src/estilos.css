@@ -1,0 +1,376 @@
+/* ============================================================
+   ESTILOS DE ARRANCA 24 (Tailwind v4)
+   Casi todo el diseño se escribe en los .tsx con clases de Tailwind
+   (por ejemplo "flex gap-4 text-sm"). Aquí solo están los colores
+   de la marca y unos pocos componentes propios.
+   ============================================================ */
+
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+/* Colores y tipografías de la marca: se usan como bg-night, text-lime, font-display... */
+@theme {
+  --color-night: #011627;
+  --color-lime: #87FF50;
+  --color-mint: #A8E6CF;
+  --color-silver: #E0E0E0;
+  --font-display: Nexa,system-ui,sans-serif;
+  --font-body: system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+
+/* Fuente Nexa (archivos en public/fonts) */
+@font-face {
+  font-family: Nexa;
+  font-weight: 900;
+  font-display: swap;
+  src: url(/fonts/Nexa-Heavy.ttf) format('truetype');
+}
+
+@font-face {
+  font-family: Nexa;
+  font-weight: 200;
+  font-display: swap;
+  src: url(/fonts/Nexa-ExtraLight.ttf) format('truetype');
+}
+
+/* Tema CLARO: variables de color. Se cambian al activar la clase "dark" */
+:root {
+  --bg: #fff;
+  --fg: #011627;
+  --mut: #4a5b69;
+  --line: rgba(1,22,39,.13);
+  --grid: rgba(1,22,39,.05);
+  --glass: #fff;
+  --shadow: 0 24px 50px -28px rgba(1,22,39,.35);
+  --g: rgba(1,22,39,.42);
+  --ghost: rgba(1,22,39,.05);
+}
+
+/* Tema OSCURO (la clase "dark" la pone app.ts en la etiqueta <html>) */
+.dark {
+  --bg: #011627;
+  --fg: #fff;
+  --mut: rgba(224,224,224,.62);
+  --line: rgba(255,255,255,.11);
+  --grid: rgba(255,255,255,.045);
+  --glass: linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.015));
+  --shadow: none;
+  --g: rgba(224,224,224,.42);
+  --ghost: rgba(255,255,255,.045);
+}
+
+/* Base de la página */
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* Fondo decorativo: degradados + una mancha verde que se mueve */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(60% 50% at 80% -5%,rgba(168,230,207,.16),transparent 70%),radial-gradient(45% 45% at 0% 100%,rgba(135,255,80,.09),transparent 70%);
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  left: -12vw;
+  top: 30vh;
+  width: 55vw;
+  height: 55vw;
+  max-width: 46rem;
+  max-height: 46rem;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle,rgba(135,255,80,.13),transparent 68%);
+  filter: blur(50px);
+  animation: deriva 26s ease-in-out infinite alternate;
+}
+
+@keyframes deriva {
+  to {
+    transform: translate(55vw,25vh) scale(1.2);
+  }
+}
+
+:root:not(.dark) body::after {
+  background: radial-gradient(circle,rgba(168,230,207,.45),transparent 68%);
+}
+
+/* Los títulos usan la fuente Nexa */
+h1,h2,h3 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -.02em;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid #87FF50;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation: none!important;
+    transition: none!important;
+  }
+}
+
+/* Texto en gris suave */
+.texto-suave {
+  color: var(--mut);
+}
+
+/* Borde fino del color del tema */
+.borde-fino {
+  border-color: var(--line);
+}
+
+/* Cada línea del lema de la portada (la anima animaciones.ts) */
+.linea-lema {
+  width: fit-content;
+}
+
+/* Colores de las palabras de los titulares: normal, gris y de acento (verde lima) */
+.p-blanca {
+  color: var(--fg);
+}
+
+.p-gris {
+  color: var(--g);
+}
+
+.p-acento {
+  color: #87FF50;
+}
+
+:root:not(.dark) .p-acento {
+  color: #011627;
+  background: linear-gradient(transparent 62%,#87FF50 62%);
+}
+
+/* Componentes propios */
+@layer components {
+  /* Cabecera fija; "con-fondo" se añade al hacer scroll */
+  .cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .cabecera::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 -2rem 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .3s;
+    backdrop-filter: blur(14px);
+    background: linear-gradient(color-mix(in srgb,var(--bg) 70%,transparent),transparent);
+    -webkit-mask-image: linear-gradient(#000 45%,transparent);
+    mask-image: linear-gradient(#000 45%,transparent);
+  }
+  .cabecera.con-fondo::before {
+    opacity: 1;
+  }
+  /* Botones */
+  .boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    border-radius: .8rem;
+    padding: .8rem 1.4rem;
+    font-family: var(--font-display);
+    font-weight: 900;
+    transition: background .2s,transform .2s;
+  }
+  .boton:hover {
+    transform: translateY(-1px);
+  }
+  .boton-lima {
+    background: #87FF50;
+    color: #011627;
+    box-shadow: 0 0 30px -4px rgba(135,255,80,.55);
+  }
+  .boton-lima:hover {
+    background: #A8E6CF;
+  }
+  /* Tarjeta de cristal */
+  .cristal {
+    background: var(--glass);
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
+  }
+  /* Botón circular con flecha (portada) */
+  .boton-flecha {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 3.6rem;
+    flex: none;
+  }
+  .boton-flecha::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 3.4rem;
+    height: 3.4rem;
+    border-radius: 50%;
+    border: 1.5px solid #87FF50;
+  }
+  .boton-flecha i {
+    position: relative;
+    margin-left: 1.1rem;
+    display: grid;
+    place-items: center;
+    width: 3.2rem;
+    height: 3.2rem;
+    border-radius: 50%;
+    background: #87FF50;
+    color: #011627;
+    font-style: normal;
+  }
+  /* Texto gigante "24/7" de fondo en la portada */
+  .fantasma {
+    font-family: var(--font-display);
+    font-weight: 900;
+    line-height: .8;
+    color: var(--ghost);
+    font-size: clamp(9rem,26vw,20rem);
+    user-select: none;
+    pointer-events: none;
+  }
+  /* Órbitas giratorias alrededor de la batería */
+  .orbita {
+    animation: girar 50s linear infinite;
+    transform-origin: center;
+  }
+  @keyframes girar {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  /* Monedas de la gráfica de "Nosotros" */
+  .moneda {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  /* Columna central destacada de "Por qué elegirnos" */
+  .columna-central {
+    background: #87FF50;
+    color: #011627;
+    border-radius: 1rem;
+    box-shadow: 0 30px 60px -30px rgba(135,255,80,.5);
+  }
+  /* Tarjeta de servicio: se vuelve verde al pasar el ratón */
+  .tarjeta {
+    transition: background .25s,color .25s,transform .25s;
+  }
+  .tarjeta:hover {
+    background: #87FF50;
+    color: #1f5e02f5;
+    transform: translateY(-4px);
+  }
+  .tarjeta:hover .texto-suave {
+    color: rgba(1,22,39,.72);
+  }
+  .tarjeta:hover .numero,.tarjeta:hover .p-blanca {
+    color: #011627;
+  }
+  .tarjeta:hover .caja-icono {
+    border-color: #011627;
+    color: #011627;
+  }
+  .dark .cristal {
+    border-color: transparent;
+    background: linear-gradient(145deg,rgba(6,26,42,.6),rgba(3,17,29,.45)) padding-box,linear-gradient(145deg,rgba(135,255,80,.45),rgba(255,255,255,.07) 38%,rgba(255,255,255,.04) 62%,rgba(168,230,207,.32)) border-box;
+  }
+  .dark .cristal:hover {
+    border-color: transparent;
+    background: linear-gradient(145deg,rgba(6,26,42,.6),rgba(3,17,29,.45)) padding-box,linear-gradient(145deg,#4ce008,rgba(255,255,255,.07) 38%,rgba(255,255,255,.04) 62%,rgba(168,230,207,.32)) border-box;
+  }
+  .dark .p-acento {
+    text-shadow: 0 0 30px rgba(135,255,80,.4);
+  }
+  .dark .linea-lema.p-acento {
+    text-shadow: none;
+  }
+  /* Elementos que flotan (los mueve animaciones.ts) */
+  .flota {
+    will-change: transform;
+    backface-visibility: hidden;
+  }
+  .flota.cristal {
+    backdrop-filter: none;
+  }
+  .orbita,.bateria {
+    will-change: transform;
+  }
+  .dark .fantasma {
+    background: linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,0));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .dark .boton-flecha i {
+    box-shadow: 0 0 26px rgba(135,255,80,.6);
+  }
+  /* Campos del formulario */
+  .campo {
+    width: 100%;
+    margin-top: .35rem;
+    border-radius: .8rem;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb,var(--bg) 70%,transparent);
+    padding: .8rem 1rem;
+    color: inherit;
+  }
+  .campo:focus {
+    border-color: #87FF50;
+    outline: none;
+  }
+  .campo option {
+    color: #011627;
+  }
+  /* Baldosa de la cinta inferior */
+  .baldosa {
+    display: block;
+    flex: none;
+    width: 4rem;
+    height: 4rem;
+  }
+}
+
+/* Cinta de baldosas que se desplaza */
+.cinta {
+  animation: desplazar 60s linear infinite;
+}
+
+@keyframes desplazar {
+  to {
+    transform: translateX(-50%);
+  }
+}

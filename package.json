@@ -1,0 +1,27 @@
+{
+  "name": "arranca24",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web de ARRANCA 24 — Node.js + TypeScript + Tailwind",
+  "engines": { "node": ">=20.12" },
+  "scripts": {
+    "dev": "concurrently -k -n web,css,js \"tsx watch src/servidor.ts\" \"npm run css -- --watch\" \"npm run js -- --watch\"",
+    "build": "npm run css && npm run js",
+    "css": "tailwindcss -i src/estilos.css -o public/css/app.css --minify",
+    "js": "esbuild src/cliente/app.ts src/cliente/animaciones.ts --bundle --minify --target=es2020 --outdir=public/js",
+    "start": "tsx src/servidor.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "gsap": "3.12.5",
+    "tsx": "^4.19.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.1.11",
+    "@types/node": "^22.0.0",
+    "concurrently": "^9.0.0",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "4.1.11",
+    "typescript": "^5.8.0"
+  }
+}
