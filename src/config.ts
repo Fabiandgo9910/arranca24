@@ -37,6 +37,6 @@ export const config = {
     logo: '/img/logo-horizontal.png',
     logoOscuro: '/img/logo-horizontal-dark.png',
     isotipo: '/img/isotipo.png',
-    og: '/img/og.png', // imagen que se ve al compartir el enlace
+    og: '/img/isotipo.png', // imagen que se ve al compartir el enlace
   },
 };
