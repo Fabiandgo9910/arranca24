@@ -18,8 +18,8 @@ export const Cabecera = ({ idioma, t }: { idioma: string; t: Textos }) => {
       <div class="mx-auto flex max-w-[1200px] items-center justify-between gap-3 px-5 py-4">
         {/* Logo (hay dos: uno para el tema claro y otro para el oscuro) */}
         <a href={inicio} aria-label={config.nombre} class="shrink-0">
-          <img src={config.imagenes.logo} alt={config.nombre} width="146" height="36" class="h-12 w-auto max-w-none dark:hidden" />
-          <img src={config.imagenes.logoOscuro} alt={config.nombre} width="146" height="36" class="hidden h-12 w-auto max-w-none dark:block" />
+          <img src={config.imagenes.logo} alt={config.nombre} width="146" height="36" class="h-9 w-auto max-w-none dark:hidden" />
+          <img src={config.imagenes.logoOscuro} alt={config.nombre} width="146" height="36" class="hidden h-9 w-auto max-w-none dark:block" />
         </a>
 
         {/* Menú de escritorio */}

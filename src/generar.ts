@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pagina } from './jsx';
 import { Error404 } from './paginas/Legal';
-import { paginas } from './rutas';
+import { paginas, sitemap, robots } from './rutas';
 
 const PUBLIC = path.join(process.cwd(), 'public');
 
@@ -20,3 +20,5 @@ function guardar(archivo: string, html: string) {
 
 for (const [ruta, crear] of Object.entries(paginas)) guardar(path.join(ruta, 'index.html'), crear());
 guardar('404.html', pagina(Error404()));
+guardar('sitemap.xml', sitemap());
+guardar('robots.txt', robots());

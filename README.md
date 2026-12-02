@@ -32,7 +32,7 @@ src/
   estilos.css             ← colores de la marca y componentes propios
   servidor.ts             ← el servidor
   contacto.ts             ← lógica del formulario (validar, guardar, avisar)
-  rutas.ts / generar.ts   ← lista de páginas y generador de HTML para Vercel
+  rutas.ts / generar.ts   ← lista de páginas, sitemap.xml, robots.txt y generador de HTML para Vercel
 api/contacto.ts           ← el formulario como función de Vercel
   jsx.ts                  ← mini motor que convierte JSX en HTML (no hace falta tocarlo)
   paginas/
@@ -176,7 +176,8 @@ Vercel no ejecuta servidores que se quedan encendidos, así que aquí `npm run b
 
 - [ ] Cambia teléfono, WhatsApp, CIF, dirección y correos de ejemplo en `src/config.ts`.
 - [ ] Revisa `src/legal.ts` con un profesional.
-- [ ] Pon tu `dominio` real en `src/config.ts` (se usa para la imagen al compartir).
+- [ ] Pon tu `dominio` real en `src/config.ts` (se usa para la imagen al compartir, el `sitemap.xml` y el `robots.txt`).
+- [ ] Tras publicar, envía `https://tudominio.es/sitemap.xml` en [Google Search Console](https://search.google.com/search-console) → *Sitemaps*.
 - [ ] Prueba el formulario real y comprueba que llega a Supabase (y al correo).
 - [ ] Prueba la web en el móvil.
 

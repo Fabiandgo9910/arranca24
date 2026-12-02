@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pagina } from './jsx';
 import { Error404 } from './paginas/Legal';
-import { paginas } from './rutas';
+import { paginas, sitemap, robots } from './rutas';
 import { procesarContacto } from './contacto';
 
 // Lee el archivo .env (si existe). En producción las variables las da el hosting.
@@ -72,6 +72,10 @@ async function atender(req: http.IncomingMessage, res: http.ServerResponse) {
     return enviar(res, estado, 'application/json', JSON.stringify({ ok: estado === 200 }));
   }
   if (req.method !== 'GET') return enviar(res, 405, 'text/plain', 'Método no permitido');
+
+  // SEO
+  if (ruta === '/sitemap.xml') return enviar(res, 200, 'application/xml; charset=utf-8', sitemap());
+  if (ruta === '/robots.txt') return enviar(res, 200, 'text/plain; charset=utf-8', robots());
 
   // 2) Páginas (/pt y /pt/ son lo mismo)
   if (!path.extname(ruta) && !ruta.endsWith('/')) ruta += '/';
