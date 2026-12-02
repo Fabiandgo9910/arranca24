@@ -15,6 +15,7 @@ export const Porque = ({ t }: { t: Textos }) => (
     <div class="cristal relative mt-16 grid md:grid-cols-3">
       {t.porQue.map(([titulo, texto], i) => {
         const centro = i === 1; // la columna del medio va destacada en verde
+        
         return (
           <div data-aparece class={`relative text-center p-7 md:p-9 ${centro ? 'columna-central z-10 md:-my-7 md:py-16' : 'md:py-12'}`}>
             <p class={`font-display text-lg font-black ${centro ? '' : 'text-lime'}`}>{i + 1}</p>
