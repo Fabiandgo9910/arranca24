@@ -4,7 +4,7 @@
 export const config = {
   nombre: 'ARRANCA 24',
   lema: 'Siempre listos Siempre contigo',
-  dominio: 'https://arranca24.es', // sin barra final
+  dominio: 'https://arranca24.com', // sin barra final
 
   idiomaPorDefecto: 'es',
   idiomas: ['es', 'pt', 'fr', 'it', 'ca'], // cada código necesita su archivo en src/textos/
