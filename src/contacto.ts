@@ -67,26 +67,34 @@ export async function procesarContacto(cuerpo: unknown, ip: string): Promise<num
     return 500;
   }
 
-  // 4) Aviso por correo (opcional: si falla, la solicitud ya está guardada)
+  // 4) Aviso por correo (opcional: si falla, la solicitud ya está guardada).
+  //    Hay que esperar ("await") a que termine: en Vercel la función se detiene al responder.
   const { RESEND_API_KEY, RESEND_FROM, EMAIL_AVISOS } = process.env;
   if (RESEND_API_KEY && EMAIL_AVISOS) {
-    fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        from: RESEND_FROM || 'ARRANCA 24 <onboarding@resend.dev>',
-        to: [EMAIL_AVISOS],
-        reply_to: datos.email || undefined,
-        subject: `Nueva solicitud: ${datos.servicio} – ${datos.nombre}`,
-        html: `<h2>Nueva solicitud web</h2>
+    try {
+      const respuesta = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          from: RESEND_FROM || 'ARRANCA 24 <onboarding@resend.dev>',
+          to: EMAIL_AVISOS.split(',').map((e) => e.trim()), // puedes poner varios separados por comas
+          reply_to: datos.email || undefined,
+          subject: `Nueva solicitud: ${datos.servicio} – ${datos.nombre}`,
+          html: `<h2>Nueva solicitud web</h2>
           <p><b>Nombre:</b> ${escaparHtml(datos.nombre)}<br>
           <b>Teléfono:</b> ${escaparHtml(datos.telefono)}<br>
           <b>Email:</b> ${escaparHtml(datos.email)}<br>
           <b>Servicio:</b> ${escaparHtml(datos.servicio)}<br>
           <b>Idioma:</b> ${escaparHtml(datos.idioma)}</p>
           <p>${escaparHtml(datos.mensaje)}</p>`,
-      }),
-    }).catch((error) => console.error('No se pudo enviar el correo:', error));
+        }),
+      });
+      if (!respuesta.ok) console.error(`Resend respondió ${respuesta.status}: ${await respuesta.text()}`);
+    } catch (error) {
+      console.error('No se pudo enviar el correo:', error);
+    }
+  } else {
+    console.warn('Correo no enviado: faltan RESEND_API_KEY o EMAIL_AVISOS.');
   }
 
   return 200;
