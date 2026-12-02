@@ -32,6 +32,8 @@ src/
   estilos.css             ← colores de la marca y componentes propios
   servidor.ts             ← el servidor
   contacto.ts             ← lógica del formulario (validar, guardar, avisar)
+  rutas.ts / generar.ts   ← lista de páginas y generador de HTML para Vercel
+api/contacto.ts           ← el formulario como función de Vercel
   jsx.ts                  ← mini motor que convierte JSX en HTML (no hace falta tocarlo)
   paginas/
     Inicio.tsx            ← portada: aquí se ordenan las secciones
@@ -89,8 +91,8 @@ export const Servicios = ({ t }: { t: Textos }) => (
 | Comando | Qué hace |
 |---|---|
 | `npm run dev` | Desarrollo: servidor + compilación automática de CSS y JS |
-| `npm run build` | Genera `public/css/app.css` y `public/js/*.js` (para producción) |
-| `npm start` | Arranca el servidor en producción (antes hay que ejecutar `build`) |
+| `npm run build` | Genera CSS, JS y las páginas HTML en `public/` (lo usa Vercel) |
+| `npm start` | Arranca el servidor Node en producción (antes hay que ejecutar `build`) |
 | `npm run typecheck` | Revisa que no haya errores de TypeScript |
 
 ## 5. Supabase: guardar las solicitudes (gratis)
@@ -138,9 +140,13 @@ Analytics **no se carga** hasta que el visitante pulsa «Aceptar» en el aviso d
 | Política de privacidad / cookies | `src/legal.ts` |
 | Qué pasa al enviar el formulario | `src/contacto.ts` |
 
-## 9. Publicar en internet (Render, con plan gratuito)
+## 9. Publicar en internet
 
-Cualquier hosting que ejecute Node.js sirve (Render, Railway, un VPS…). Estos son los pasos en [Render](https://render.com):
+El proyecto funciona de dos formas; elige **una**:
+
+### Opción A — Vercel (recomendada)
+
+Vercel no ejecuta servidores que se quedan encendidos, así que aquí `npm run build` **genera las páginas HTML** en `public/` y el formulario funciona como función de Vercel (`api/contacto.ts`). Ya está todo preparado (`vercel.json`).
 
 1. **Sube el proyecto a GitHub** (el `.gitignore` ya excluye `.env` y `node_modules`):
    ```bash
@@ -148,17 +154,23 @@ Cualquier hosting que ejecute Node.js sirve (Render, Railway, un VPS…). Estos 
    git add .
    git commit -m "Web ARRANCA 24"
    ```
-   Crea un repositorio en github.com y sigue las instrucciones que te da para hacer `git push`.
-2. En Render: **New → Web Service** → conecta tu cuenta de GitHub y elige el repositorio.
-3. Rellena:
-   - **Runtime / Language:** Node
-   - **Build Command:** `npm install --include=dev && npm run build`
-   - **Start Command:** `npm start`
-4. En **Environment Variables** añade las mismas del archivo `.env`: `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, y si usas correo `RESEND_API_KEY`, `RESEND_FROM`, `EMAIL_AVISOS`.
-5. Pulsa **Create Web Service** y espera a que termine. Te dará una dirección `https://….onrender.com`.
-6. **Dominio propio:** en el servicio → **Settings → Custom Domains** → añade `tudominio.es` y `www.tudominio.es` y crea en tu proveedor de dominio los registros DNS que te indique Render.
+   Crea un repositorio en github.com y haz `git push` como te indica.
+2. En [vercel.com](https://vercel.com): **Add New → Project** → importa el repositorio.
+3. Deja **Framework Preset: Other**. Los ajustes (`Build Command: npm run build`, `Output Directory: public`) ya vienen de `vercel.json`; si Vercel te los muestra, comprueba que coinciden.
+4. En **Environment Variables** añade las del `.env`: `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` y, si usas correo, `RESEND_API_KEY`, `RESEND_FROM`, `EMAIL_AVISOS`.
+5. **Deploy**. Si ya lo habías desplegado antes, tras subir esta versión pulsa **Redeploy** (y si cambiaste variables, también).
+6. **Dominio propio:** Project → **Settings → Domains** → añade tu dominio y crea los registros DNS que indique Vercel.
 
-> En el plan gratuito de Render el servicio se "duerme" tras un rato sin visitas y la primera carga puede tardar casi un minuto. Un plan de pago lo evita.
+> Si ves «404 NOT_FOUND»: revisa en *Settings → General* que **Output Directory** sea `public` y que el *build* haya terminado sin errores (pestaña *Deployments → Build Logs*; debe aparecer «creado public/index.html»).
+
+### Opción B — Servidor Node (Render, Railway, VPS…)
+
+1. Sube a GitHub igual que arriba.
+2. En [Render](https://render.com): **New → Web Service** → elige el repositorio.
+3. **Build Command:** `npm install --include=dev && npm run build` · **Start Command:** `npm start`
+4. Añade las mismas variables de entorno y pulsa **Create Web Service**.
+
+> En el plan gratuito de Render el servicio se "duerme" tras un rato sin visitas y la primera carga puede tardar casi un minuto.
 
 ## 10. Antes de publicar
 

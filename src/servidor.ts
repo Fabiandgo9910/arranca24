@@ -7,11 +7,9 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import { config } from './config';
 import { pagina } from './jsx';
-import { Inicio } from './paginas/Inicio';
-import { Legal, Error404 } from './paginas/Legal';
-import { rutaIdioma } from './componentes/comunes';
+import { Error404 } from './paginas/Legal';
+import { paginas } from './rutas';
 import { procesarContacto } from './contacto';
 
 // Lee el archivo .env (si existe). En producción las variables las da el hosting.
@@ -21,15 +19,6 @@ try {
 
 const PUERTO = Number(process.env.PORT) || 3000;
 const CARPETA_PUBLIC = path.join(process.cwd(), 'public');
-
-// ---- Páginas: cada ruta devuelve su HTML ----
-const paginas: Record<string, () => string> = {
-  '/privacidad/': () => pagina(Legal({ pagina: 'privacidad' })),
-  '/cookies/': () => pagina(Legal({ pagina: 'cookies' })),
-};
-for (const idioma of config.idiomas) {
-  paginas[rutaIdioma(idioma)] = () => pagina(Inicio({ idioma })); // "/", "/pt/", "/fr/"...
-}
 
 // Tipos de archivo que sirve la carpeta public/
 const TIPOS: Record<string, string> = {

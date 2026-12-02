@@ -3,14 +3,17 @@
   "version": "1.0.0",
   "private": true,
   "description": "Web de ARRANCA 24 — Node.js + TypeScript + Tailwind",
-  "engines": { "node": ">=20.12" },
+  "engines": {
+    "node": ">=20.12"
+  },
   "scripts": {
     "dev": "concurrently -k -n web,css,js \"tsx watch src/servidor.ts\" \"npm run css -- --watch\" \"npm run js -- --watch\"",
-    "build": "npm run css && npm run js",
+    "build": "npm run css && npm run js && npm run paginas",
     "css": "tailwindcss -i src/estilos.css -o public/css/app.css --minify",
     "js": "esbuild src/cliente/app.ts src/cliente/animaciones.ts --bundle --minify --target=es2020 --outdir=public/js",
     "start": "tsx src/servidor.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "paginas": "tsx src/generar.ts"
   },
   "dependencies": {
     "gsap": "3.12.5",
