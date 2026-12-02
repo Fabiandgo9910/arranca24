@@ -23,7 +23,7 @@ export const config = {
     X: '',
   } as Record<string, string>,
 
-  ga4: 'G-XXXXXXXXXX', // ID de Google Analytics 4 (déjalo así si no usas analítica)
+  ga4: 'G-1KPHNZB6WX', // ID de Google Analytics 4 (déjalo así si no usas analítica)
 
   empresa: {
     razonSocial: 'ARRANCA 24 S.L.',
