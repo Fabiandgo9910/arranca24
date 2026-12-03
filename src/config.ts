@@ -9,16 +9,16 @@ export const config = {
   idiomaPorDefecto: 'es',
   idiomas: ['es', 'pt', 'fr', 'it', 'ca'], // cada código necesita su archivo en src/textos/
 
-  telefono: '+34 600 000 000', // como se muestra en la web
-  telefonoEnlace: '+34600000000', // para el enlace tel: (sin espacios)
-  whatsapp: '34600000000', // con prefijo de país, sin + ni espacios
+  telefono: '+34 672672996', // como se muestra en la web
+  telefonoEnlace: '+34672672996', // para el enlace tel: (sin espacios)
+  whatsapp: '34672672996', // con prefijo de país, sin + ni espacios
 
   // Deja '' las redes que no uses
   redes: {
-    Instagram: '',
-    Facebook: '',
-    TikTok: '',
-    LinkedIn: '',
+    Instagram: 'https://www.instagram.com/arranca24.sl/',
+    Facebook: 'https://www.facebook.com/profile.php?id=61597074064807',
+    TikTok: 'https://www.tiktok.com/@arranca24.sl?is_from_webapp=1&sender_device=pc',
+    LinkedIn: 'https://www.linkedin.com/in/arranca-sl-arranca-238073454 ',
     YouTube: '',
     X: '',
   } as Record<string, string>,
@@ -26,10 +26,10 @@ export const config = {
   ga4: 'G-1KPHNZB6WX', // ID de Google Analytics 4 (déjalo así si no usas analítica)
 
   empresa: {
-    razonSocial: 'ARRANCA 24 S.L.',
-    cif: 'B00000000',
-    direccion: 'Calle Ejemplo 1, 28000 Madrid',
-    emailPrivacidad: 'privacidad@arranca24.es',
+    razonSocial: 'Mdnl Cars S.L.',
+    cif: 'B22551782',
+    direccion: 'Camino de la Boca Alta 35, 28500, Arganda del Rey, Madrid',
+    emailPrivacidad: 'arranca24.sl@gmail.com',
   },
 
   // Imágenes (archivos dentro de la carpeta public/)
